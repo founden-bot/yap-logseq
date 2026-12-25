@@ -10,7 +10,8 @@ export {
   smartSpace,
   writeMine,
 } from "./shared/text-processing";
-export { hasActivePro, readLease, sendSignInCode, verifySignInCode, refreshAccount, getPlansUrl } from "./shared/account";
+export { hasActivePro, isFreeTrial, readLease, sendSignInCode, verifySignInCode, refreshAccount, getPlansUrl } from "./shared/account";
+export { YAP_LINKS } from "./shared/types";
 export type { CustomWord, SavedText, YapAccount } from "./shared/types";
 
 import { formatTimestamp, normalizeTexts, normalizeWords } from "./shared/text-processing";
@@ -75,7 +76,7 @@ export function formatLogseqSegments(
   }
   if (truncatedAtMinutes) {
     blocks.push(
-      `Stopped at ${truncatedAtMinutes} minutes (free limit). Connect Yap Pro in plugin settings to transcribe full-length recordings locally.`
+      `Stopped at ${truncatedAtMinutes} minutes (free limit). [Upgrade to Yap Pro](https://yapapp.cc/logseq?utm_source=logseq&utm_medium=plugin&utm_campaign=logseq-plugin&from=plugin#pro) and run 'Yap: Connect Pro account' to transcribe full-length recordings locally.`
     );
   }
   return blocks;

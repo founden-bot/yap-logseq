@@ -40,6 +40,8 @@ assert.equal(blocks.length, 3);
 assert.equal(blocks[0], "**[00:00]** First point.");
 assert.equal(blocks[1], "**[01:05]** Second point.");
 assert.ok(blocks[2].includes("Stopped at 10 minutes"));
+assert.ok(blocks[2].includes("https://yapapp.cc/logseq?utm_source=logseq&utm_medium=plugin&utm_campaign=logseq-plugin&from=plugin#pro"));
+assert.equal(core.YAP_LINKS.logseqProPage, "https://yapapp.cc/logseq?utm_source=logseq&utm_medium=plugin&utm_campaign=logseq-plugin&from=plugin#pro");
 
 const pkg = JSON.parse(fs.readFileSync(path.join(here, "package.json"), "utf8"));
 const readme = fs.readFileSync(path.join(here, "README.md"), "utf8");

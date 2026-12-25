@@ -7,7 +7,9 @@ import {
   extractVaultWords,
   formatLogseqSegments,
   formatTimestamp,
+  getPlansUrl,
   hasActivePro,
+  isFreeTrial,
   parseCustomWordsText,
   parseSavedTextsText,
   polish,
@@ -16,6 +18,7 @@ import {
   smartSpace,
   verifySignInCode,
   writeMine,
+  YAP_LINKS,
 } from "./core";
 
 const STORAGE_ACCOUNT_KEY = "yap_logseq_account";
@@ -331,7 +334,12 @@ async function transcribePickedAudioFile(): Promise<void> {
           }
         }
       }
-      await logseq.UI.showMsg(`Yap finished transcribing ${file.name}.`, "success");
+      await logseq.UI.showMsg(
+        truncated
+          ? `Yap transcribed the first ${maxMinutes} minutes of ${file.name} (free limit). Run 'Yap: Upgrade to Yap Pro' for up to ${PRO_LIMITS.audioMinutes} minutes.`
+          : `Yap finished transcribing ${file.name}.`,
+        "success"
+      );
     } catch (err) {
       await logseq.UI.showMsg(err instanceof Error ? err.message : "Audio transcription failed.", "error");
     } finally {
@@ -342,18 +350,75 @@ async function transcribePickedAudioFile(): Promise<void> {
   input.click();
 }
 
+async function openProPlans(): Promise<void> {
+  const acc = loadStoredAccount();
+  const url = await getPlansUrl(acc, YAP_LINKS.logseqProPage, httpPost, "logseq");
+  try {
+    await logseq.App.openExternalLink(url);
+  } catch {
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+}
+
+async function refreshProStatus(): Promise<void> {
+  const acc = loadStoredAccount();
+  if (!acc) {
+    await logseq.UI.showMsg(
+      "Not signed in. Enter your email under Plugins > Yap settings and run 'Yap: Connect Pro account'.",
+      "info"
+    );
+    return;
+  }
+  const updated = await refreshAccount(acc, httpPost);
+  saveStoredAccount(updated);
+  if (!updated) {
+    await logseq.UI.showMsg("Session expired. Sign in again with 'Yap: Connect Pro account'.", "warning");
+    return;
+  }
+  if (isFreeTrial(updated)) {
+    await logseq.UI.showMsg(
+      `Free trial active for ${updated.email}. Run 'Yap: Upgrade to Yap Pro' anytime to keep full limits.`,
+      "success"
+    );
+  } else if (hasActivePro(updated)) {
+    await logseq.UI.showMsg(
+      `Yap Pro active for ${updated.email}: 1,000 custom words, 1,000 graph titles, [[page links]], and 240-min local audio.`,
+      "success"
+    );
+  } else {
+    await logseq.UI.showMsg(
+      `Signed in as ${updated.email} (free tier). Run 'Yap: Upgrade to Yap Pro' to unlock Pro limits.`,
+      "info"
+    );
+  }
+}
+
+async function signOutProAccount(): Promise<void> {
+  saveStoredAccount(null);
+  logseq.updateSettings({ proCode: "" });
+  await logseq.UI.showMsg("Signed out of Yap Pro account. Live dictation remains free.", "info");
+}
+
 async function handleProSignInFromSettings(): Promise<void> {
   const cfg = currentSettings();
-  if (!cfg.proEmail) return;
+  if (!cfg.proEmail) {
+    await logseq.UI.showMsg(
+      "Enter your email under Plugins > Yap settings first, then run 'Yap: Connect Pro account'.",
+      "info"
+    );
+    return;
+  }
   if (cfg.proCode.length === 6) {
     try {
       const { account } = await verifySignInCode(cfg.proEmail, cfg.proCode, httpPost);
       saveStoredAccount(account);
       logseq.updateSettings({ proCode: "" });
       await logseq.UI.showMsg(
-        hasActivePro(account)
-          ? `Yap Pro active for ${account.email}.`
-          : `Signed in as ${account.email}. Upgrade at https://yapapp.cc/logseq for Pro limits.`,
+        isFreeTrial(account)
+          ? `Signed in as ${account.email}. Your 7-day free trial is active. Run 'Yap: Upgrade to Yap Pro' anytime to keep Pro.`
+          : hasActivePro(account)
+            ? `Yap Pro active for ${account.email}.`
+            : `Signed in as ${account.email}. Run 'Yap: Upgrade to Yap Pro' to unlock Pro limits.`,
         "success"
       );
     } catch (err) {
@@ -495,6 +560,27 @@ async function main() {
     { key: "yap-connect-pro", label: "Yap: Connect Pro account (send or verify code)" },
     () => {
       void handleProSignInFromSettings();
+    }
+  );
+
+  logseq.App.registerCommandPalette(
+    { key: "yap-refresh-pro", label: "Yap: Refresh Pro plan status" },
+    () => {
+      void refreshProStatus();
+    }
+  );
+
+  logseq.App.registerCommandPalette(
+    { key: "yap-upgrade-pro", label: "Yap: Upgrade to Yap Pro / View plans" },
+    () => {
+      void openProPlans();
+    }
+  );
+
+  logseq.App.registerCommandPalette(
+    { key: "yap-signout-pro", label: "Yap: Sign out of Pro account" },
+    () => {
+      void signOutProAccount();
     }
   );
 }

@@ -15,7 +15,9 @@ Local on-device voice dictation and audio transcription inside Logseq blocks. Di
 ## Free features and optional Yap Pro account
 
 - **Free (no account):** Unlimited live dictation into blocks, local audio transcription up to 10 minutes per file, up to 5 custom words, up to 10 graph page titles, and up to 3 voice templates.
-- **Yap Pro (optional paid plan):** Unlocks up to 1,000 custom words, up to 1,000 graph page titles with optional `[[page link]]` auto-linking, up to 500 voice templates, full-length audio transcription, and [Yap desktop and mobile apps](https://yapapp.cc/logseq) for dictating into every app outside Logseq.
+- **Yap Pro (optional paid plan):** Unlocks up to 1,000 custom words, up to 1,000 graph page titles with optional `[[page link]]` auto-linking, up to 500 voice templates, full-length audio transcription (up to 240 minutes per file), and [Yap desktop and mobile apps](https://yapapp.cc/logseq#pro) for dictating into every app outside Logseq.
+
+Run **Yap: Upgrade to Yap Pro / View plans**, **Yap: Connect Pro account**, or **Yap: Refresh Pro plan status** from the Logseq Command Palette.
 
 ## Installation
 
@@ -24,12 +26,12 @@ Local on-device voice dictation and audio transcription inside Logseq blocks. Di
 2. Search for **Yap** and click **Install**.
 
 ### Manual installation
-1. Download `yap-logseq-1.0.0.zip` from [yapapp.cc/logseq](https://yapapp.cc/logseq) or the latest [GitHub Release](https://github.com/founden-bot/yap-logseq/releases).
+1. Download `yap-logseq-1.0.1.zip` from [yapapp.cc/logseq](https://yapapp.cc/logseq) or the latest [GitHub Release](https://github.com/founden-bot/yap-logseq/releases).
 2. Unzip it into a folder, enable **Developer mode** in Logseq Settings, and click **Load unpacked plugin**.
 
 ## Privacy and network disclosure
 
-By default, loading Yap for Logseq makes **zero network requests**. Network access occurs only when you explicitly start your first dictation/transcription (downloading the SHA-256-verified ONNX WebAssembly binary from GitHub Releases and pinned quantized Whisper model weights from Hugging Face into local IndexedDB/browser cache; zero remote JavaScript is fetched) or if you optionally sign in with a Yap Pro email and 6-digit code via `https://yapapp.cc`. No audio, transcripts, or graph contents are ever uploaded.
+By default, loading Yap for Logseq makes **zero network requests**. Network access occurs only when you explicitly start your first dictation/transcription (downloading the SHA-256-verified ONNX WebAssembly binary from `yapapp.cc` with GitHub Releases fallback and pinned quantized Whisper model weights from Hugging Face into local IndexedDB/browser cache; zero remote JavaScript is fetched) or if you optionally sign in with a Yap Pro email and 6-digit code via `https://yapapp.cc`. No audio, transcripts, or graph contents are ever uploaded.
 
 ## License
 

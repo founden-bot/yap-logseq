@@ -41,6 +41,7 @@ execFileSync(
     "--format=esm",
     "--target=es2020",
     "--minify",
+    `--alias:yap-vendor/generated-worker=${path.join(here, "src/shared/generated-worker.ts")}`,
     `--outfile=${path.join(distDir, "index.js")}`,
   ]),
   { stdio: "inherit" }
@@ -86,6 +87,12 @@ execFileSync(
   ["-q", "-X", zipName, "package.json", "dist/index.html", "dist/index.js", "icon.png", "README.md", "LICENSE"],
   { cwd: here }
 );
+
+// Mirror downloadable zip into apps/app/public/plugins/ when inside workspace.
+const publicPluginsDir = path.join(root, "apps/app/public/plugins");
+if (fs.existsSync(publicPluginsDir)) {
+  fs.copyFileSync(zipPath, path.join(publicPluginsDir, zipName));
+}
 
 const jsSize = fs.statSync(path.join(distDir, "index.js")).size;
 const zipSize = fs.statSync(zipPath).size;

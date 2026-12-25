@@ -115,13 +115,15 @@ export const ORT_WASM = {
   filename: "ort-wasm-simd-threaded.wasm",
   sha256: "06ba057753da3847e4c24f02d91ab133455b0817c69a44993a9a53a2146df9e3",
   urls: [
-    "https://github.com/founden-bot/yap-obsidian/releases/download/1.0.0/ort-wasm-simd-threaded.wasm",
     "https://yapapp.cc/dictation/vendor/ort/ort-wasm-simd-threaded.wasm",
+    "https://github.com/founden-bot/yap-logseq/releases/download/v1.0.0/ort-wasm-simd-threaded.wasm",
   ],
 } as const;
 
 export const YAP_LINKS = {
   obsidianPage: "https://yapapp.cc/obsidian?utm_source=obsidian&utm_medium=plugin&utm_campaign=obsidian-plugin",
+  proPage: "https://yapapp.cc/obsidian?utm_source=obsidian&utm_medium=plugin&utm_campaign=obsidian-plugin&from=plugin#pro",
+  logseqProPage: "https://yapapp.cc/logseq?utm_source=logseq&utm_medium=plugin&utm_campaign=logseq-plugin&from=plugin#pro",
   pricingPage: "https://yapapp.cc/pricing?utm_source=obsidian&utm_medium=plugin&utm_campaign=obsidian-plugin",
   downloadPage: "https://yapapp.cc/download?utm_source=obsidian&utm_medium=plugin&utm_campaign=obsidian-plugin",
   supportPage: "https://yapapp.cc/support",
