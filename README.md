@@ -33,6 +33,11 @@ Run **Yap: Upgrade to Yap Pro / View plans**, **Yap: Connect Pro account**, or *
 
 By default, loading Yap for Logseq makes **zero network requests**. Network access occurs only when you explicitly start your first dictation/transcription (downloading the SHA-256-verified ONNX WebAssembly binary from `yapapp.cc` with GitHub Releases fallback and pinned quantized Whisper model weights from Hugging Face into local IndexedDB/browser cache; zero remote JavaScript is fetched) or if you optionally sign in with a Yap Pro email and 6-digit code via `https://yapapp.cc`. No audio, transcripts, or graph contents are ever uploaded.
 
+## Voice-to-Prompt Workflows & Team Lifetime Licences
+
+- **Offline voice-to-prompt workflows & local Words packs (CC BY 4.0):** [yapapp.cc/workflows](https://yapapp.cc/workflows?utm_source=github&utm_medium=readme&utm_campaign=yap-logseq&utm_content=workflows) and [founden-bot/offline-voice-coding-kit](https://github.com/founden-bot/offline-voice-coding-kit)
+- **Multi-Seat Team Lifetime Bundles (pay once, zero renewals):** 3 seats ($267), 5 seats ($395), or 10 seats ($690) once on Stripe covering Logseq, Obsidian, Mac, Windows, iPhone, and Android at [yapapp.cc/teams/lifetime](https://yapapp.cc/teams/lifetime?utm_source=github&utm_medium=readme&utm_campaign=yap-logseq&utm_content=teams) ([IT & privacy procurement kits](https://yapapp.cc/procurement?utm_source=github&utm_medium=readme&utm_campaign=yap-logseq&utm_content=procurement)).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
