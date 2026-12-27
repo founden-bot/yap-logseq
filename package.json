@@ -1,6 +1,6 @@
 {
   "name": "yap-logseq",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Local on-device voice dictation and audio transcription inside Logseq blocks with custom words and page-title spelling. No API key or cloud upload.",
   "main": "dist/index.html",
   "effect": true,

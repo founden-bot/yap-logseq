@@ -26,7 +26,7 @@ Run **Yap: Upgrade to Yap Pro / View plans**, **Yap: Connect Pro account**, or *
 2. Search for **Yap** and click **Install**.
 
 ### Manual installation
-1. Download `yap-logseq-1.0.2.zip` from [yapapp.cc/logseq](https://yapapp.cc/logseq) or the latest [GitHub Release](https://github.com/founden-bot/yap-logseq/releases).
+1. Download `yap-logseq-1.0.3.zip` from [yapapp.cc/logseq](https://yapapp.cc/logseq) or the latest [GitHub Release](https://github.com/founden-bot/yap-logseq/releases).
 2. Unzip it into a folder, enable **Developer mode** in Logseq Settings, and click **Load unpacked plugin**.
 
 ## Privacy and network disclosure
