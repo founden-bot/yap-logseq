@@ -46,6 +46,8 @@ assert.equal(core.YAP_LINKS.logseqProPage, "https://yapapp.cc/logseq?utm_source=
 const pkg = JSON.parse(fs.readFileSync(path.join(here, "package.json"), "utf8"));
 const readme = fs.readFileSync(path.join(here, "README.md"), "utf8");
 assert.equal(pkg.logseq.id, "yap-logseq");
+// Without it Logseq runs the plugin on another origin, where it is refused the microphone: 1.0.0 and 1.0.1 never dictated.
+assert.equal(pkg.effect, true);
 assert.ok(!readme.includes("\u2014"), "README must not contain em-dashes");
 assert.ok(fs.existsSync(path.join(here, "dist/index.js")));
 assert.ok(fs.existsSync(path.join(here, "dist/index.html")));

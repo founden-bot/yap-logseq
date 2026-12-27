@@ -24,7 +24,6 @@ import {
 const STORAGE_ACCOUNT_KEY = "yap_logseq_account";
 const DB_NAME = "yap_logseq_cache";
 const DB_STORE = "binaries";
-const WASM_KEY = "ort-wasm-simd-threaded.wasm";
 
 function openCacheDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -39,12 +38,12 @@ function openCacheDb(): Promise<IDBDatabase> {
   });
 }
 
-async function readIdbWasm(): Promise<ArrayBuffer | null> {
+async function readIdbWasm(filename: string): Promise<ArrayBuffer | null> {
   try {
     const db = await openCacheDb();
     return await new Promise<ArrayBuffer | null>((resolve) => {
       const tx = db.transaction(DB_STORE, "readonly");
-      const req = tx.objectStore(DB_STORE).get(WASM_KEY);
+      const req = tx.objectStore(DB_STORE).get(filename);
       req.onsuccess = () => resolve(req.result instanceof ArrayBuffer ? req.result : null);
       req.onerror = () => resolve(null);
     });
@@ -53,12 +52,12 @@ async function readIdbWasm(): Promise<ArrayBuffer | null> {
   }
 }
 
-async function writeIdbWasm(bytes: ArrayBuffer): Promise<void> {
+async function writeIdbWasm(filename: string, bytes: ArrayBuffer): Promise<void> {
   try {
     const db = await openCacheDb();
     await new Promise<void>((resolve) => {
       const tx = db.transaction(DB_STORE, "readwrite");
-      tx.objectStore(DB_STORE).put(bytes, WASM_KEY);
+      tx.objectStore(DB_STORE).put(bytes, filename);
       tx.oncomplete = () => resolve();
       tx.onerror = () => resolve();
     });
@@ -125,7 +124,7 @@ function currentSettings() {
   const s = (logseq.settings ?? {}) as Record<string, unknown>;
   return {
     language: typeof s.language === "string" && s.language ? s.language : "en",
-    modelTier: (s.modelTier === "tiny" ? "tiny" : "base") as ModelTier,
+    modelTier: (s.modelTier === "tiny" || s.modelTier === "best" ? s.modelTier : "base") as ModelTier,
     removeFillers: s.removeFillers !== false,
     spokenPunctuation: s.spokenPunctuation === true,
     autoPunctuate: s.autoPunctuate !== false,
@@ -154,7 +153,9 @@ async function collectGraphTitles(pro: boolean): Promise<{ words: ReturnType<typ
   try {
     const pages = (await logseq.Editor.getAllPages()) ?? [];
     const names = pages
-      .map((p) => (typeof p?.originalName === "string" ? p.originalName : typeof p?.name === "string" ? p.name : ""))
+      // Logseq 2 keeps a page's own spelling in `title`, Logseq 1 in `originalName`; `name` is lower case in both.
+      .map((p) => [(p as { title?: unknown })?.title, p?.originalName, p?.name].find((x) => typeof x === "string") as string | undefined)
+      .map((x) => x ?? "")
       .filter(Boolean);
     const words = extractVaultWords(names, [], pro ? PRO_LIMITS.vaultWords : FREE_LIMITS.vaultWords);
     return { words, titles: words.map((w) => w.word) };
@@ -244,13 +245,13 @@ async function toggleDictation(): Promise<void> {
     state = "transcribing";
     updateToolbar();
     try {
-      const pcm = await session.stop();
-      if (pcm.length < 4800) {
+      const recorded = await session.stop();
+      if (!recorded || recorded.pcm.length < 4800) {
         await logseq.UI.showMsg("No speech detected.", "warning");
         return;
       }
       const cfg = currentSettings();
-      const res = await engine.transcribe(pcm, cfg.language, cfg.modelTier, onProgress);
+      const res = await engine.transcribe(recorded.pcm, cfg.language, cfg.modelTier, onProgress);
       const text = await processSpeechText(res.text, res.language);
       if (!text) {
         await logseq.UI.showMsg("No speech detected.", "warning");
@@ -447,9 +448,10 @@ async function main() {
     {
       key: "modelTier",
       type: "enum",
-      title: "Speech model size",
-      description: "Base (~77 MB) is more accurate; Tiny (~41 MB) is faster and uses less memory.",
-      enumChoices: ["base", "tiny"],
+      title: "Speech model",
+      description:
+        "base (77 MB) is the standard one. best (564 MB) gets far fewer words wrong, above all outside English, and needs a computer with a graphics chip. tiny (41 MB) is for older computers.",
+      enumChoices: ["base", "best", "tiny"],
       default: "base",
     },
     {

@@ -6,15 +6,15 @@ Local on-device voice dictation and audio transcription inside Logseq blocks. Di
 
 ## Features
 
-- **100% on-device speech recognition:** Audio stays on your computer. Works offline once the local Whisper model downloads.
+- **Speech recognition on your own computer:** no audio is uploaded, and it works offline once the Whisper model is downloaded.
 - **Native Logseq toolbar & slash commands:** Click the microphone icon in the top toolbar, type `/Yap: Dictate into block`, or use the Command Palette to dictate straight into your active block.
 - **Offline audio file transcription:** Run `/Yap: Transcribe audio file` or **Yap: Transcribe audio file locally** to turn recordings into clean `[MM:SS]` timestamped child blocks.
 - **Graph page-title spelling & custom words:** Reads page titles from your Logseq graph so names and project terms are spelled accurately when dictated, plus custom words (`Correct = misheard1, misheard2`) and voice templates (`trigger => inserted text`).
-- **99 languages:** Choose English (faster English-only Whisper model), any specific language, or automatic detection.
+- **99 languages:** choose English, another language, or automatic detection. For anything but English choose the model `best` (564 MB, for computers with a graphics chip): it gets far fewer words wrong.
 
 ## Free features and optional Yap Pro account
 
-- **Free (no account):** Unlimited live dictation into blocks, local audio transcription up to 10 minutes per file, up to 5 custom words, up to 10 graph page titles, and up to 3 voice templates.
+- **Free (no account):** Unlimited live dictation into blocks, local audio transcription up to 60 minutes per file, up to 5 custom words, up to 10 graph page titles, and up to 3 voice templates.
 - **Yap Pro (optional paid plan):** Unlocks up to 1,000 custom words, up to 1,000 graph page titles with optional `[[page link]]` auto-linking, up to 500 voice templates, full-length audio transcription (up to 240 minutes per file), and [Yap desktop and mobile apps](https://yapapp.cc/logseq#pro) for dictating into every app outside Logseq.
 
 Run **Yap: Upgrade to Yap Pro / View plans**, **Yap: Connect Pro account**, or **Yap: Refresh Pro plan status** from the Logseq Command Palette.
@@ -26,7 +26,7 @@ Run **Yap: Upgrade to Yap Pro / View plans**, **Yap: Connect Pro account**, or *
 2. Search for **Yap** and click **Install**.
 
 ### Manual installation
-1. Download `yap-logseq-1.0.1.zip` from [yapapp.cc/logseq](https://yapapp.cc/logseq) or the latest [GitHub Release](https://github.com/founden-bot/yap-logseq/releases).
+1. Download `yap-logseq-1.0.2.zip` from [yapapp.cc/logseq](https://yapapp.cc/logseq) or the latest [GitHub Release](https://github.com/founden-bot/yap-logseq/releases).
 2. Unzip it into a folder, enable **Developer mode** in Logseq Settings, and click **Load unpacked plugin**.
 
 ## Privacy and network disclosure
