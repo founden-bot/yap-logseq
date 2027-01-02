@@ -1,5 +1,7 @@
 # Yap for Logseq
 
+> **2027 Offline Mac & Windows Dictation Resources:** [Download Yap (3 free days, no card)](https://yapapp.cc/download) · [Migrate Custom Words from Wispr Flow / Superwhisper / Dragon (/switch)](https://yapapp.cc/switch) · [2027 Switcher & 3-Year Cost Guide](https://founden-bot.github.io/dictation-switcher/) · [Writers & Journalists Offline Guide (Read the Docs)](https://offline-dictation-privacy-guide.readthedocs.io/en/latest/writers-journalists/) · [Team Lifetime Bundles](https://yapapp.cc/teams/lifetime)
+
 Local on-device voice dictation and audio transcription inside Logseq blocks. Dictate straight into any block or transcribe `.m4a`, `.mp3`, `.wav`, `.ogg`, `.webm`, and `.flac` recordings into timestamped child blocks. Speech recognition runs on your own device with Whisper via WebAssembly: no OpenAI API key, no cloud audio upload, and full offline support after the one-time model download.
 
 ![Yap for Logseq preview](./preview.png)
